@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  pull_request_target:
+    branches: [main]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Run tests
+        env:
+          FAKE_ROBLOX_API_KEY: ${{ secrets.FAKE_ROBLOX_API_KEY }}
+          FAKE_PLACE_ID: ${{ secrets.FAKE_PLACE_ID }}
+          FAKE_UNIVERSE_ID: ${{ secrets.FAKE_UNIVERSE_ID }}
+        run: bash scripts/run_tests.sh
